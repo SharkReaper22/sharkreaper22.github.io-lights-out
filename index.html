@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lights Out</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Lights Out</h1>
+
+    <div class="stats">
+        <div id="moves">Moves: 0</div>
+        <div id="time">Time: 0</div>
+    </div>
+
+    <div id="board">
+        <div class="cell light-on">💡</div>
+        <div class="cell light-off"></div>
+    </div>
+    <div class="controls">
+        <button id="restartButton">🔄 Restart</button>
+        <button id="hintButton">💡 Hint</button>
+    </div>
+    <div id="hintModal" class="modal show">
+    <div class="modal-content">
+        <h2>⭐ How to Play ⭐</h2>
+
+        <p>
+            Start with the second row.
+        </p>
+
+        <p>
+            Click on every cell that has a light above it.<br>
+            Continue until the only remaining lights are in the final row.
+        </p>
+
+        <p>
+            See which lights are in on in the bottom row and mirror click in the first row.
+        </p>
+
+        <p>
+            ⬛⬛🟨🟨🟨 👉 ⬛⬛⬛🟩⬛<br>
+            ⬛🟨⬛🟨⬛ 👉 ⬛🟩⬛⬛🟩<br>
+            ⬛🟨🟨⬛🟨 👉 🟩⬛⬛⬛⬛<br>
+            🟨⬛⬛⬛🟨 👉 ⬛⬛⬛🟩🟩<br>
+            🟨⬛🟨🟨⬛ 👉 ⬛⬛⬛⬛🟩<br>
+            🟨🟨⬛🟨🟨 👉 ⬛⬛🟩⬛⬛<br>
+            🟨🟨🟨⬛⬛ 👉 ⬛🟩⬛⬛⬛
+        </p>
+
+        <p>
+            Repeat the process until all lights are off.
+        </p>
+
+        <button id="closeHint">Close</button>
+    </div>
+</div>
+
+<div id="winModal" class="modal">
+    <div class="modal-content">
+        <h2>🏆 YOU WIN! 🏆</h2>
+        <p>Congratulations! You turned off all the lights!</p>
+
+        <p>Moves: <span id="finalMoves">0</span></p>
+        <p>Time: <span id="finalTime">0</span> seconds</p>
+
+        <button id="playAgain">Play Again</button>
+    </div>
+</div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+:root {
+    --board-bg: #1e2b38;
+    --light-off-bg: #34495e;
+    --light-on-bg: #f1c40f;
+    --text-light: #ecf0f1;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+
+    background-image: url('img/background.png');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+}
+
+h1 {
+    margin-bottom: 0.5rem;
+}
+
+.stats {
+    display: flex;
+    gap: 2rem;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
+#board {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    background-color: var(--board-bg);
+    padding: 10px;
+    border-radius: 8px;
+    border: 3px solid black;
+}
+
+.cell {
+    width: 60px;
+    height: 60px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: background-color 0.5s ease, transform 0.5s ease;
+    user-select: none;
+}
+
+.cell:active {
+    transform: scale(0.95);
+}
+
+.light-on {
+    background-color: var(--light-on-bg);
+    box-shadow: 0 0 5px var(--light-on-bg);
+}
+
+.light-off {
+    background-color: var(--light-off-bg);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #1e2b38;
+    color: #ecf0f1;
+    padding: 30px;
+    border-radius: 15px;
+    border: 3px solid #f1c40f;
+    text-align: center;
+    width: 300px;
+    box-shadow: 0 0 20px rgba(241, 196, 15, 0.5);
+}
+
+.modal-content h2 {
+    color: #f1c40f;
+    font-size: 2rem;
+}
+
+.modal-content p {
+    font-size: 1.1rem;
+}
+
+#playAgain {
+    background-color: #f1c40f;
+    color: #1e2b38;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+#playAgain:hover {
+    background-color: #f39c12;
+    transform: scale(1.05);
+}
+
+#restartButton {
+    background-color: #f1c40f;
+    color: #1e2b38;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+#restartButton:hover {
+    background-color: #f39c12;
+    transform: scale(1.05);
+}
+
+#restartButton:active {
+    transform: scale(0.95);
+}
+
+.controls {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#hintButton {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+#hintButton:hover {
+    background-color: #2980b9;
+    transform: scale(1.05);
+}
+
+#hintButton:active {
+    transform: scale(0.95);
+}
+
+#hintModal .modal-content {
+    max-width: 450px;
+    width: 90%;
+}
+
+#hintModal h2 {
+    color: #f1c40f;
+}
+
+#hintModal p {
+    line-height: 1.6;
+}
+
+#closeHint {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#closeHint:hover {
+    background-color: #2980b9;
+}
+
+.modal.show {
+    display: flex;
+}
